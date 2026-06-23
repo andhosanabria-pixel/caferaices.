@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lote HN-2025-001 · Café Raíces</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --green-deep: #1E3A2F;
+    --green-mid: #2D5A3D;
+    --green-light: #4A8B5C;
+    --gold: #C8973A;
+    --gold-light: #E8B85A;
+    --cream: #F8F4EE;
+    --text: #1A2E22;
+    --text-muted: #5A7A65;
+    --white: #FFFFFF;
+    --border: #D4C9B8;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--green-deep);
+    padding: 20px 24px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-inner {
+    max-width: 480px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-mark {
+    width: 38px;
+    height: 38px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--green-deep);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .header-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: var(--white);
+    letter-spacing: 0.02em;
+  }
+
+  .header-text p {
+    font-size: 11px;
+    color: var(--gold);
+    margin-top: 1px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* HERO LOTE */
+  .hero {
+    background: linear-gradient(135deg, var(--green-mid) 0%, var(--green-deep) 100%);
+    padding: 28px 24px 24px;
+  }
+
+  .hero-inner {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .lote-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(200, 151, 58, 0.2);
+    border: 1px solid var(--gold);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .lote-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .hero h2 span {
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 20px;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+  }
+
+  .stat {
+    background: rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 12px 10px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .stat-val {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    color: rgba(255,255,255,0.55);
+    margin-top: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* STATUS PILL */
+  .status-bar {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 24px;
+  }
+
+  .status-bar-inner {
+    max-width: 480px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #E8F5EC;
+    border: 1px solid #4A8B5C;
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #2D5A3D;
+  }
+
+  .status-pill::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    background: #4A8B5C;
+    border-radius: 50%;
+  }
+
+  .last-update {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  /* SECTIONS */
+  .content {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 20px 24px 40px;
+  }
+
+  .section {
+    margin-bottom: 20px;
+  }
+
+  .section-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* INFO CARD */
+  .info-card {
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .info-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 16px;
+    border-bottom: 1px solid #F0EBE2;
+    gap: 12px;
+  }
+
+  .info-row:last-child {
+    border-bottom: none;
+  }
+
+  .info-key {
+    font-size: 12px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  .info-val {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    text-align: right;
+  }
+
+  .info-val.green {
+    color: var(--green-mid);
+    font-weight: 600;
+  }
+
+  .info-val.gold {
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  /* JOURNEY */
+  .journey {
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    padding: 16px;
+  }
+
+  .journey-step {
+    display: flex;
+    gap: 14px;
+    padding-bottom: 18px;
+    position: relative;
+  }
+
+  .journey-step:last-child {
+    padding-bottom: 0;
+  }
+
+  .journey-step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 32px;
+    bottom: 0;
+    width: 2px;
+    background: #E8E2D8;
+  }
+
+  .step-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 700;
+    z-index: 1;
+  }
+
+  .step-dot.done {
+    background: var(--green-mid);
+    color: white;
+  }
+
+  .step-dot.active {
+    background: var(--gold);
+    color: var(--green-deep);
+    box-shadow: 0 0 0 4px rgba(200, 151, 58, 0.2);
+  }
+
+  .step-dot.pending {
+    background: #E8E2D8;
+    color: #9A8E80;
+  }
+
+  .step-info { flex: 1; padding-top: 4px; }
+
+  .step-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .step-name.pending { color: #9A8E80; }
+
+  .step-detail {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .step-date {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: right;
+    padding-top: 5px;
+    flex-shrink: 0;
+  }
+
+  /* CERTS */
+  .certs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .cert-card {
+    background: var(--white);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    padding: 14px 12px;
+    text-align: center;
+  }
+
+  .cert-icon {
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+
+  .cert-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .cert-status {
+    font-size: 10px;
+    color: var(--green-light);
+    margin-top: 3px;
+    font-weight: 500;
+  }
+
+  /* QUALITY METER */
+  .quality-block {
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    padding: 16px;
+  }
+
+  .quality-score {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+
+  .score-circle {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: conic-gradient(var(--green-mid) 0% 88%, #E8E2D8 88% 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .score-circle::before {
+    content: '';
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    background: var(--white);
+    border-radius: 50%;
+  }
+
+  .score-num {
+    position: relative;
+    z-index: 1;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--green-mid);
+  }
+
+  .quality-details { flex: 1; }
+
+  .quality-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .quality-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .quality-attrs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .attr-tag {
+    background: #E8F5EC;
+    color: var(--green-mid);
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  /* PRODUCER */
+  .producer-card {
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    padding: 16px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .producer-avatar {
+    width: 48px;
+    height: 48px;
+    background: var(--green-mid);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .producer-info h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+
+  .producer-info p {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .producer-stat {
+    display: flex;
+    gap: 16px;
+    margin-top: 10px;
+  }
+
+  .p-stat {
+    text-align: center;
+  }
+
+  .p-stat-val {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .p-stat-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* FOOTER */
+  .footer {
+    background: var(--green-deep);
+    padding: 20px 24px;
+    text-align: center;
+  }
+
+  .footer p {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.6;
+  }
+
+  .footer strong {
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  /* VERIFIED BADGE */
+  .verified-banner {
+    background: linear-gradient(90deg, var(--green-deep), var(--green-mid));
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .verified-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .verified-text h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--white);
+  }
+
+  .verified-text p {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 1px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo-mark">R</div>
+    <div class="header-text">
+      <h1>Café Raíces</h1>
+      <p>Trazabilidad ética · Comercio justo</p>
+    </div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="lote-badge">Lote verificado · HN-2025-001</div>
+    <h2>Café Arábica<br><span>Santa Bárbara, Honduras</span></h2>
+    <p class="hero-sub">Cosecha principal 2025 · Variedad Catuaí Rojo</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-val">847 kg</span>
+        <span class="stat-label">Peso neto</span>
+      </div>
+      <div class="stat">
+        <span class="stat-val">88/100</span>
+        <span class="stat-label">Puntaje SCA</span>
+      </div>
+      <div class="stat">
+        <span class="stat-val">$3.80</span>
+        <span class="stat-label">USD / lb</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="status-bar">
+  <div class="status-bar-inner">
+    <div class="status-pill">En tránsito · Puerto Cortés</div>
+    <span class="last-update">Actualizado: hoy 09:14 hs</span>
+  </div>
+</div>
+
+<div class="content">
+
+  <div class="verified-banner">
+    <div class="verified-icon">✅</div>
+    <div class="verified-text">
+      <h4>Lote verificado por Café Raíces</h4>
+      <p>Toda la información es auténtica y auditada en cada etapa de la cadena.</p>
+    </div>
+  </div>
+
+  <!-- RECORRIDO -->
+  <div class="section">
+    <div class="section-title">Recorrido del lote</div>
+    <div class="journey">
+      <div class="journey-step">
+        <div class="step-dot done">✓</div>
+        <div class="step-info">
+          <div class="step-name">Cosecha en finca</div>
+          <div class="step-detail">Finca El Paraíso · Marcala, La Paz</div>
+        </div>
+        <div class="step-date">12 Mar 2025</div>
+      </div>
+      <div class="journey-step">
+        <div class="step-dot done">✓</div>
+        <div class="step-info">
+          <div class="step-name">Recepción en acopio</div>
+          <div class="step-detail">Centro Raíces Honduras · Control de calidad aprobado</div>
+        </div>
+        <div class="step-date">15 Mar 2025</div>
+      </div>
+      <div class="journey-step">
+        <div class="step-dot done">✓</div>
+        <div class="step-info">
+          <div class="step-name">Consolidación y documentación</div>
+          <div class="step-detail">Código QR asignado · Documentación aduanera completa</div>
+        </div>
+        <div class="step-date">22 Mar 2025</div>
+      </div>
+      <div class="journey-step">
+        <div class="step-dot active">→</div>
+        <div class="step-info">
+          <div class="step-name">Puerto Cortés · Embarque</div>
+          <div class="step-detail">Contenedor HLXU3847291 · Naviera Hamburg Süd</div>
+        </div>
+        <div class="step-date">En curso</div>
+      </div>
+      <div class="journey-step">
+        <div class="step-dot pending">○</div>
+        <div class="step-info">
+          <div class="step-name pending">Entrega cliente final</div>
+          <div class="step-detail">Rotterdam, Países Bajos · ETA estimado</div>
+        </div>
+        <div class="step-date">18 Abr 2025</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INFORMACIÓN DEL LOTE -->
+  <div class="section">
+    <div class="section-title">Información del lote</div>
+    <div class="info-card">
+      <div class="info-row">
+        <span class="info-key">Código de lote</span>
+        <span class="info-val gold">HN-2025-001</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">País de origen</span>
+        <span class="info-val">🇭🇳 Honduras</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Región</span>
+        <span class="info-val">Santa Bárbara · Altitud 1.450 msnm</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Variedad</span>
+        <span class="info-val">Catuaí Rojo</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Proceso</span>
+        <span class="info-val">Lavado</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Fecha cosecha</span>
+        <span class="info-val">12 de marzo, 2025</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Precio pagado</span>
+        <span class="info-val green">USD 3.80 / lb (+52% sobre precio convencional)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CALIDAD -->
+  <div class="section">
+    <div class="section-title">Control de calidad</div>
+    <div class="quality-block">
+      <div class="quality-score">
+        <div class="score-circle">
+          <span class="score-num">88</span>
+        </div>
+        <div class="quality-details">
+          <div class="quality-label">Specialty Coffee — Aprobado</div>
+          <div class="quality-sub">Clasificación SCA · 0 defectos primarios · 2 defectos secundarios</div>
+        </div>
+      </div>
+      <div class="quality-attrs">
+        <span class="attr-tag">🍋 Cítrico</span>
+        <span class="attr-tag">🍫 Chocolate</span>
+        <span class="attr-tag">🌿 Herbal</span>
+        <span class="attr-tag">Cuerpo medio-alto</span>
+        <span class="attr-tag">Acidez brillante</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCTOR -->
+  <div class="section">
+    <div class="section-title">Productor</div>
+    <div class="producer-card">
+      <div class="producer-avatar">👨‍🌾</div>
+      <div class="producer-info">
+        <h3>Carlos Mejía Reyes</h3>
+        <p>Finca El Paraíso · Marcala, La Paz<br>Miembro de Café Raíces desde 2021</p>
+        <div class="producer-stat">
+          <div class="p-stat">
+            <div class="p-stat-val">4</div>
+            <div class="p-stat-label">Temporadas</div>
+          </div>
+          <div class="p-stat">
+            <div class="p-stat-val">2.8 ha</div>
+            <div class="p-stat-label">Superficie</div>
+          </div>
+          <div class="p-stat">
+            <div class="p-stat-val">100%</div>
+            <div class="p-stat-label">Pagos a tiempo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CERTIFICACIONES -->
+  <div class="section">
+    <div class="section-title">Certificaciones vigentes</div>
+    <div class="certs">
+      <div class="cert-card">
+        <div class="cert-icon">🌱</div>
+        <div class="cert-name">Orgánico</div>
+        <div class="cert-status">✓ Vigente · USDA NOP</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">⚖️</div>
+        <div class="cert-name">Comercio Justo</div>
+        <div class="cert-status">✓ Vigente · Fairtrade Int.</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">☕</div>
+        <div class="cert-name">Specialty Coffee</div>
+        <div class="cert-status">✓ Score 88 · SCA</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🌍</div>
+        <div class="cert-name">Rainforest Alliance</div>
+        <div class="cert-status">✓ Vigente · 2025</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESTINO -->
+  <div class="section">
+    <div class="section-title">Destino y cliente</div>
+    <div class="info-card">
+      <div class="info-row">
+        <span class="info-key">Importador</span>
+        <span class="info-val">Nordic Green Coffee B.V.</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Destino</span>
+        <span class="info-val">🇳🇱 Rotterdam, Países Bajos</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Uso final</span>
+        <span class="info-val">Tostadores specialty · Retail orgánico</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">ETA estimado</span>
+        <span class="info-val">18 de abril, 2025</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <p><strong>Café Raíces</strong> · Logística solidaria para comercio justo<br>
+  Universidad Provincial de Ezeiza · 2025<br>
+  Este QR es parte de un sistema de demostración académica.</p>
+</div>
+
+</body>
+</html>
